@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hotel_order_app/modules/login/presentation/screen/login_screen.dart';
 
-void main() {
+import 'modules/login/dependency_injection/auth_injection.dart';
+import 'modules/login/presentation/bloc/login_bloc.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initAuthInjection();
+
   runApp(const MyApp());
 }
 
@@ -31,7 +40,10 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+        home: BlocProvider(
+          create: (_) => sl<LoginBloc>(),
+          child: LoginScreen(),
+        ),
     );
   }
 }
